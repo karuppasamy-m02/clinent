@@ -106,20 +106,20 @@ img {
 
 main {
   flex: 1;
-  padding-top: 80px; /* Space for fixed header */
+  padding-top: 40px; /* Space after sticky header */
   padding-bottom: 60px;
 }
 
 /* HEADER & NAVIGATION */
 .site-header {
-  position: fixed;
+  position: sticky;
   top: 0; left: 0; width: 100%;
   height: 70px;
-  background: rgba(250, 250, 247, 0.95);
-  backdrop-filter: blur(10px);
+  background: var(--bg); /* Use solid color to prevent text bleed */
   z-index: 1000;
   display: flex;
   align-items: center;
+  border-bottom: 1px solid rgba(0,0,0,0.05); /* clean separation */
 }
 
 .header-inner {
@@ -137,6 +137,7 @@ main {
 }
 
 .page-title {
+  display: none;
   font-family: var(--font-body);
   font-size: 0.9rem;
   text-transform: uppercase;
