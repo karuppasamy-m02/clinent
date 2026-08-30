@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FAFAF7">
+  <meta name="description" content="Happy Birthday, Dharani ❤️.">
+  <title>Happy Birthday, Dharani ❤️</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Forever layout */
+    .forever-container {
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+      margin: 3rem 0;
+    }
+    
+    .final-message {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    .final-message p {
+      margin-bottom: 1.5rem;
+    }
+    
+    /* Game container */
+    .game-wrapper {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+      max-width: 500px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    
+    .game-header {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    
+    .game-hud {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 15px;
+      font-weight: 500;
+      color: var(--primary);
+    }
+    
+    .game-area {
+      position: relative;
+      width: 100%;
+      height: 450px;
+      background: #F4F4F0;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+    }
+    
+    .heart-sprite {
+      position: absolute;
+      font-size: 45px;
+      user-select: none;
+      /* Prevent highlighting when tapping fast */
+      -webkit-tap-highlight-color: transparent;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    /* Game overlays */
+    .game-overlay {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(250, 250, 247, 0.9);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+    
+    /* Secret message */
+    .secret-box {
+      background: var(--primary);
+      color: white;
+      padding: 2rem;
+      border-radius: var(--radius-md);
+      margin-top: 2rem;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(90, 24, 40, 0.2);
+    }
+
+    @media (min-width: 1024px) {
+      .forever-container {
+        flex-direction: row;
+        align-items: flex-start;
+      }
+      .final-message {
+        flex: 1;
+        text-align: left;
+        margin: 0;
+      }
+      .game-wrapper {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">D ❤️</a>
+      <span class="page-title">Forever</span>
+      
+      <!-- Desktop Nav -->
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <a href="index.html">Home</a>
+        <a href="story.html">Our Story</a>
+        <a href="memories.html">Memories</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="message.html">Message</a>
+        <a href="forever.html" class="active">Forever</a>
+      </nav>
+
+      <!-- Mobile Hamburger -->
+      <button class="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Nav Panel -->
+  <nav class="nav-panel" aria-label="Mobile Navigation">
+    <ul class="nav-list">
+      <li><a href="index.html"><span class="nav-num">01</span> Home</a></li>
+      <li><a href="story.html"><span class="nav-num">02</span> Our Story</a></li>
+      <li><a href="memories.html"><span class="nav-num">03</span> Memories</a></li>
+      <li><a href="gallery.html"><span class="nav-num">04</span> Gallery</a></li>
+      <li><a href="message.html"><span class="nav-num">05</span> Message</a></li>
+      <li><a href="forever.html" class="active"><span class="nav-num">06</span> Forever</a></li>
+    </ul>
+  </nav>
+
+  <main class="page-wrapper container">
+    <div class="forever-container">
+      
+      <!-- Left side: Final Message -->
+      <div class="final-message reveal">
+        <h2 class="heading-section">And one last thing...</h2>
+        <p class="text-body text-muted">Some birthdays are remembered because of the cake.</p>
+        <p class="text-body text-muted">Some because of the gifts.</p>
+        <p class="text-body text-muted">And some because of the people who make them special.</p>
+        
+        <h3 class="heading-page" style="margin: 2rem 0; color: var(--primary);">Happy Birthday, Dharani ❤️</h3>
+        
+        <p class="text-body">Here's to more laughter, more memories, more adventures, and many more beautiful moments.</p>
+        
+        <div id="secret-reveal" class="secret-box hidden reveal">
+          <p style="font-size: 1.1rem; line-height: 1.6; margin-bottom: 1.5rem;">
+            "Dharani,<br><br>
+            If I could give you one thing today, it would be the ability to see yourself the way the people who care about you see you — special, beautiful, and unforgettable.<br><br>
+            Happy Birthday. ❤️"
+          </p>
+          <h4 style="color: var(--accent); font-size: 1.2rem;">Always keep smiling.</h4>
+        </div>
+      </div>
+
+      <!-- Right side: Mini Game -->
+      <div class="game-wrapper reveal">
+        <div class="game-header">
+          <h3>A Little Birthday Game</h3>
+          <p class="text-muted" style="font-size: 0.9rem;">Catch 10 hearts to unlock your surprise.</p>
+        </div>
+        
+        <div class="game-hud">
+          <span id="score-display">Score: 0 / 10</span>
+          <span id="lives-display">❤️ ❤️ ❤️</span>
+          <span id="timer-display">30s</span>
+        </div>
+        
+        <div class="game-area" id="game-area" aria-label="Game area">
+          
+          <!-- Start Overlay -->
+          <div class="game-overlay" id="start-screen">
+            <h4 style="margin-bottom: 15px; font-size: 1.5rem;">Catch the Hearts ❤️</h4>
+            <button class="btn btn-primary" id="btn-start" aria-label="Start Game">Play Now</button>
+          </div>
+          
+          <!-- Game Over Overlay -->
+          <div class="game-overlay hidden" id="game-over-screen">
+            <h4 id="end-title" style="margin-bottom: 10px; font-size: 1.5rem;">Almost! Try again ❤️</h4>
+            <p id="end-msg" class="text-muted" style="margin-bottom: 20px;">You ran out of lives.</p>
+            <button class="btn btn-outline" id="btn-restart" aria-label="Restart Game">Try Again</button>
+          </div>
+          
+          <!-- Victory Overlay -->
+          <div class="game-overlay hidden" id="victory-screen">
+            <h4 style="margin-bottom: 10px; font-size: 1.8rem; color: var(--primary);">You did it! 🎉</h4>
+            <p class="text-muted" style="margin-bottom: 20px;">You caught all the hearts.</p>
+            <p style="margin-bottom: 25px; font-weight: 500;">Your birthday surprise is unlocked. ❤️</p>
+            <button class="btn btn-primary" id="btn-unlock" aria-label="Open Surprise">Open Your Surprise</button>
+          </div>
+          
+        </div>
+      </div>
+      
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="text-muted" style="font-size: 0.85rem;">Made with ❤️ for Dharani</p>
+      <span class="text-muted" style="font-size: 0.85rem; letter-spacing: 2px;">06 / 06</span>
+      <button class="back-to-top" aria-label="Back to top">Back to top &uarr;</button>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FAFAF7">
+  <meta name="description" content="A Birthday Letter for Dharani.">
+  <title>A Birthday Letter for Dharani</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .letter-wrapper {
+      max-width: 650px;
+      margin: 2rem auto 4rem;
+      background: var(--surface);
+      padding: 3rem 2rem;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+    }
+    
+    .letter-wrapper::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 80%;
+      height: 4px;
+      background: var(--primary);
+      border-radius: 4px;
+    }
+    
+    .letter-content p {
+      margin-bottom: 2rem;
+      font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+      line-height: 1.8;
+      color: var(--text);
+    }
+    
+    .scroll-hint {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--accent);
+      margin-bottom: 2rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+    
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-10px); }
+      60% { transform: translateY(-5px); }
+    }
+    
+    .signature {
+      font-family: var(--font-heading);
+      font-style: italic;
+      color: var(--primary);
+      font-size: 1.5rem;
+      text-align: right;
+      margin-top: 3rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">D ❤️</a>
+      <span class="page-title">Message</span>
+      
+      <!-- Desktop Nav -->
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <a href="index.html">Home</a>
+        <a href="story.html">Our Story</a>
+        <a href="memories.html">Memories</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="message.html" class="active">Message</a>
+        <a href="forever.html">Forever</a>
+      </nav>
+
+      <!-- Mobile Hamburger -->
+      <button class="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Nav Panel -->
+  <nav class="nav-panel" aria-label="Mobile Navigation">
+    <ul class="nav-list">
+      <li><a href="index.html"><span class="nav-num">01</span> Home</a></li>
+      <li><a href="story.html"><span class="nav-num">02</span> Our Story</a></li>
+      <li><a href="memories.html"><span class="nav-num">03</span> Memories</a></li>
+      <li><a href="gallery.html"><span class="nav-num">04</span> Gallery</a></li>
+      <li><a href="message.html" class="active"><span class="nav-num">05</span> Message</a></li>
+      <li><a href="forever.html"><span class="nav-num">06</span> Forever</a></li>
+    </ul>
+  </nav>
+
+  <main class="page-wrapper container">
+    <div style="text-align: center; margin-top: 3rem;" class="reveal">
+      <h1 class="heading-page">A Letter For You</h1>
+    </div>
+
+    <div class="scroll-hint reveal">Read slowly &darr;</div>
+
+    <article class="letter-wrapper">
+      <div class="letter-content">
+        <p class="reveal">Dear Dharani,</p>
+        
+        <p class="reveal">Today isn't just another birthday.</p>
+        
+        <p class="reveal">It's a reminder of how special you are and how many little moments have become meaningful because of you.</p>
+        
+        <p class="reveal">I hope this new chapter brings you happiness, success, peace, laughter, and everything your heart wishes for.</p>
+        
+        <p class="reveal">
+          Keep smiling.<br>
+          Keep being yourself.<br>
+          And keep making ordinary moments feel extraordinary.
+        </p>
+        
+        <p class="reveal" style="font-weight: 500; color: var(--primary);">Happy Birthday, Dharani. ❤️</p>
+        
+        <div class="signature reveal">With love, always.</div>
+      </div>
+    </article>
+    
+    <div style="text-align: center; margin-top: 2rem;" class="reveal">
+      <a href="forever.html" class="btn btn-outline">Next: One Last Thing &rarr;</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="text-muted" style="font-size: 0.85rem;">Made with ❤️ for Dharani</p>
+      <span class="text-muted" style="font-size: 0.85rem; letter-spacing: 2px;">05 / 06</span>
+      <button class="back-to-top" aria-label="Back to top">Back to top &uarr;</button>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

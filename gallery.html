@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FAFAF7">
+  <meta name="description" content="Gallery - Memories Dharani.">
+  <title>Memories — Dharani</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Gallery specific styles */
+    .gallery-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      margin: 3rem auto;
+    }
+    
+    .gallery-card {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      cursor: pointer;
+      background: var(--surface);
+    }
+    
+    .gallery-img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      transition: transform var(--transition-slow);
+    }
+
+    .gallery-card:hover .gallery-img {
+      transform: scale(1.03);
+    }
+    
+    .gallery-caption-wrapper {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 1.5rem;
+      background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+      color: white;
+      display: flex;
+      gap: 15px;
+      align-items: flex-end;
+    }
+    
+    .gallery-num {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      color: var(--accent);
+      line-height: 1;
+    }
+    
+    .gallery-text {
+      font-size: 1.1rem;
+      font-family: var(--font-heading);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(10, 10, 10, 0.95);
+      z-index: 2000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition-fast);
+    }
+
+    .lightbox.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox-img-wrapper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .lightbox-img {
+      max-width: 90vw;
+      max-height: 80vh;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .lightbox-btn {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 2rem;
+      cursor: pointer;
+      position: absolute;
+      padding: 20px;
+      z-index: 2010;
+      opacity: 0.7;
+      transition: opacity 0.3s;
+    }
+
+    .lightbox-btn:hover {
+      opacity: 1;
+    }
+
+    .btn-close { top: 10px; right: 10px; }
+    .btn-prev { left: 10px; top: 50%; transform: translateY(-50%); }
+    .btn-next { right: 10px; top: 50%; transform: translateY(-50%); }
+    
+    .lightbox-counter {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: white;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+    }
+
+    @media (min-width: 768px) {
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+      }
+      .gallery-card:nth-child(1) {
+        grid-column: 1 / -1;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">D ❤️</a>
+      <span class="page-title">Gallery</span>
+      
+      <!-- Desktop Nav -->
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <a href="index.html">Home</a>
+        <a href="story.html">Our Story</a>
+        <a href="memories.html">Memories</a>
+        <a href="gallery.html" class="active">Gallery</a>
+        <a href="message.html">Message</a>
+        <a href="forever.html">Forever</a>
+      </nav>
+
+      <!-- Mobile Hamburger -->
+      <button class="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Nav Panel -->
+  <nav class="nav-panel" aria-label="Mobile Navigation">
+    <ul class="nav-list">
+      <li><a href="index.html"><span class="nav-num">01</span> Home</a></li>
+      <li><a href="story.html"><span class="nav-num">02</span> Our Story</a></li>
+      <li><a href="memories.html"><span class="nav-num">03</span> Memories</a></li>
+      <li><a href="gallery.html" class="active"><span class="nav-num">04</span> Gallery</a></li>
+      <li><a href="message.html"><span class="nav-num">05</span> Message</a></li>
+      <li><a href="forever.html"><span class="nav-num">06</span> Forever</a></li>
+    </ul>
+  </nav>
+
+  <main class="page-wrapper container">
+    <div style="text-align: center; margin-top: 3rem;" class="reveal">
+      <h1 class="heading-page">Gallery</h1>
+      <p class="text-subtitle">Some of my favorite moments captured.</p>
+    </div>
+
+    <!-- EXACTLY 3 PHOTOS AS REQUESTED -->
+    <div class="gallery-grid">
+      <div class="gallery-card reveal">
+        <img src="assets/images/dharani-1.jpg" alt="Dharani Photo 1" class="gallery-img">
+        <div class="gallery-caption-wrapper">
+          <span class="gallery-num">01</span>
+          <span class="gallery-text">That smile</span>
+        </div>
+      </div>
+      
+      <div class="gallery-card reveal">
+        <img src="assets/images/dharani-2.jpg" alt="Dharani Photo 2" class="gallery-img">
+        <div class="gallery-caption-wrapper">
+          <span class="gallery-num">02</span>
+          <span class="gallery-text">A moment worth keeping</span>
+        </div>
+      </div>
+      
+      <div class="gallery-card reveal">
+        <img src="assets/images/dharani-3.jpg" alt="Dharani Photo 3" class="gallery-img">
+        <div class="gallery-caption-wrapper">
+          <span class="gallery-num">03</span>
+          <span class="gallery-text">One of my favorites</span>
+        </div>
+      </div>
+    </div>
+    
+    <div style="text-align: center; margin-top: 2rem;" class="reveal">
+      <a href="message.html" class="btn btn-outline">Next: A Letter For You &rarr;</a>
+    </div>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-modal="true" role="dialog">
+    <button class="lightbox-btn btn-close" aria-label="Close lightbox">&times;</button>
+    <button class="lightbox-btn btn-prev" aria-label="Previous image">&#10094;</button>
+    
+    <div class="lightbox-img-wrapper" id="lightbox-swipe-area">
+      <img src="" alt="Fullscreen view" class="lightbox-img" id="lightbox-img">
+    </div>
+    
+    <button class="lightbox-btn btn-next" aria-label="Next image">&#10095;</button>
+    <div class="lightbox-counter" id="lightbox-counter">1 / 3</div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="text-muted" style="font-size: 0.85rem;">Made with ❤️ for Dharani</p>
+      <span class="text-muted" style="font-size: 0.85rem; letter-spacing: 2px;">04 / 06</span>
+      <button class="back-to-top" aria-label="Back to top">Back to top &uarr;</button>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script>
+    // Lightbox Logic
+    document.addEventListener('DOMContentLoaded', () => {
+      const galleryCards = document.querySelectorAll('.gallery-card');
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const counter = document.getElementById('lightbox-counter');
+      const swipeArea = document.getElementById('lightbox-swipe-area');
+      
+      const images = Array.from(galleryCards).map(card => card.querySelector('img').src);
+      let currentIndex = 0;
+      
+      function openLightbox(index) {
+        currentIndex = index;
+        updateLightbox();
+        lightbox.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+      
+      function closeLightbox() {
+        lightbox.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+      
+      function updateLightbox() {
+        lightboxImg.src = images[currentIndex];
+        counter.textContent = `${currentIndex + 1} / ${images.length}`;
+      }
+      
+      function showNext() {
+        currentIndex = (currentIndex + 1) % images.length;
+        updateLightbox();
+      }
+      
+      function showPrev() {
+        currentIndex = (currentIndex - 1 + images.length) % images.length;
+        updateLightbox();
+      }
+      
+      galleryCards.forEach((card, index) => {
+        card.addEventListener('click', () => openLightbox(index));
+      });
+      
+      document.querySelector('.btn-close').addEventListener('click', closeLightbox);
+      document.querySelector('.btn-next').addEventListener('click', showNext);
+      document.querySelector('.btn-prev').addEventListener('click', showPrev);
+      
+      // Keyboard navigation
+      document.addEventListener('keydown', (e) => {
+        if (!lightbox.classList.contains('active')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowRight') showNext();
+        if (e.key === 'ArrowLeft') showPrev();
+      });
+      
+      // Swipe support
+      let touchStartX = 0;
+      let touchEndX = 0;
+      
+      swipeArea.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, {passive: true});
+      
+      swipeArea.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        handleSwipe();
+      }, {passive: true});
+      
+      function handleSwipe() {
+        const threshold = 50;
+        if (touchEndX < touchStartX - threshold) showNext();
+        if (touchEndX > touchStartX + threshold) showPrev();
+      }
+      
+      // Close on background click
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox || e.target === swipeArea) closeLightbox();
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FAFAF7">
+  <meta name="description" content="Our Memories - Little things I remember.">
+  <title>Our Memories — Dharani</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Memories specific styles */
+    .memories-container {
+      max-width: 900px;
+      margin: 4rem auto;
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+    }
+    
+    .memory-block {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    
+    .memory-index {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      color: var(--accent);
+      min-width: 60px;
+      padding-top: 4px;
+    }
+    
+    .memory-text {
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      line-height: 1.4;
+      font-family: var(--font-heading);
+      color: var(--text);
+      position: relative;
+    }
+    
+    .memory-text::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+      margin-top: 15px;
+    }
+
+    @media (min-width: 768px) {
+      .memories-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+      }
+      .memory-block:nth-child(even) {
+        transform: translateY(40px); /* Staggered look */
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">D ❤️</a>
+      <span class="page-title">Memories</span>
+      
+      <!-- Desktop Nav -->
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <a href="index.html">Home</a>
+        <a href="story.html">Our Story</a>
+        <a href="memories.html" class="active">Memories</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="message.html">Message</a>
+        <a href="forever.html">Forever</a>
+      </nav>
+
+      <!-- Mobile Hamburger -->
+      <button class="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Nav Panel -->
+  <nav class="nav-panel" aria-label="Mobile Navigation">
+    <ul class="nav-list">
+      <li><a href="index.html"><span class="nav-num">01</span> Home</a></li>
+      <li><a href="story.html"><span class="nav-num">02</span> Our Story</a></li>
+      <li><a href="memories.html" class="active"><span class="nav-num">03</span> Memories</a></li>
+      <li><a href="gallery.html"><span class="nav-num">04</span> Gallery</a></li>
+      <li><a href="message.html"><span class="nav-num">05</span> Message</a></li>
+      <li><a href="forever.html"><span class="nav-num">06</span> Forever</a></li>
+    </ul>
+  </nav>
+
+  <main class="page-wrapper container">
+    <div style="text-align: center; margin-top: 3rem;" class="reveal">
+      <h1 class="heading-page">Little Things I Remember</h1>
+      <p class="text-subtitle">Because the small details mean everything.</p>
+    </div>
+
+    <div class="memories-container">
+      <div class="memory-block reveal">
+        <div class="memory-index">01 / 06</div>
+        <div class="memory-text">Your smile.</div>
+      </div>
+      
+      <div class="memory-block reveal">
+        <div class="memory-index">02 / 06</div>
+        <div class="memory-text">The conversations that somehow lasted for hours.</div>
+      </div>
+      
+      <div class="memory-block reveal">
+        <div class="memory-index">03 / 06</div>
+        <div class="memory-text">The random moments that became my favorites.</div>
+      </div>
+      
+      <div class="memory-block reveal">
+        <div class="memory-index">04 / 06</div>
+        <div class="memory-text">The way you make simple days feel different.</div>
+      </div>
+      
+      <div class="memory-block reveal">
+        <div class="memory-index">05 / 06</div>
+        <div class="memory-text">The laughs we didn't plan.</div>
+      </div>
+      
+      <div class="memory-block reveal">
+        <div class="memory-index">06 / 06</div>
+        <div class="memory-text">The memories I want to keep making.</div>
+      </div>
+    </div>
+    
+    <div style="text-align: center; margin-top: 4rem; padding-bottom: 2rem;" class="reveal">
+      <a href="gallery.html" class="btn btn-outline">Next: Gallery &rarr;</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="text-muted" style="font-size: 0.85rem;">Made with ❤️ for Dharani</p>
+      <span class="text-muted" style="font-size: 0.85rem; letter-spacing: 2px;">03 / 06</span>
+      <button class="back-to-top" aria-label="Back to top">Back to top &uarr;</button>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
